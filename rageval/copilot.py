@@ -46,7 +46,7 @@ class LocalLLM:
         kw = {"quantization_config": BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                                          bnb_4bit_compute_dtype=torch.float16)} if four_bit \
             else {"dtype": torch.float16}
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, device_map="cuda", **kw).eval()
+        self.model = AutoModelForCausalLM.from_pretrained(model_id, device_map="cuda", use_kernels=False, **kw).eval()
 
     def __call__(self, messages):
         enc = self.tok.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt",

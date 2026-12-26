@@ -68,7 +68,7 @@ class NLI:
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
         self.torch = torch
         self.tok = AutoTokenizer.from_pretrained(model_id)
-        self.model = AutoModelForSequenceClassification.from_pretrained(model_id, dtype=torch.float16).cuda().eval()
+        self.model = AutoModelForSequenceClassification.from_pretrained(model_id, dtype=torch.float16, use_kernels=False).cuda().eval()
         labels = {v.lower(): k for k, v in self.model.config.id2label.items()}
         self.ent = labels["entailment"]
         self.window, self.stride, self.max_windows, self.batch = window, stride, max_windows, batch
@@ -137,7 +137,7 @@ class LLMJudge:
         kw = {"quantization_config": BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                                          bnb_4bit_compute_dtype=torch.float16)} if four_bit \
             else {"dtype": torch.float16}
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, device_map="cuda", **kw).eval()
+        self.model = AutoModelForCausalLM.from_pretrained(model_id, device_map="cuda", use_kernels=False, **kw).eval()
         self.max_ctx = max_context_tokens
         self.yes = [self.tok.encode(t, add_special_tokens=False)[0] for t in ("Yes", " Yes", "yes")]
         self.no = [self.tok.encode(t, add_special_tokens=False)[0] for t in ("No", " No", "no")]
