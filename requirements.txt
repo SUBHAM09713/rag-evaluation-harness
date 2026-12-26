@@ -1,0 +1,15 @@
+torch>=2.2
+transformers>=4.48
+accelerate
+bitsandbytes
+lettucedetect
+sentence-transformers
+rank-bm25
+pypdf
+pandas
+pyarrow
+scikit-learn
+scipy
+matplotlib
+huggingface_hub
+pytest

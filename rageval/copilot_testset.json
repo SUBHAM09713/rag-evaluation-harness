@@ -1,0 +1,990 @@
+[
+ {
+  "type": "direct",
+  "question": "What is the minimum attendance needed to write the end-semester exam?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "75"
+  ],
+  "id": "q01"
+ },
+ {
+  "type": "direct",
+  "question": "I was sick and my attendance is 70%. Can I still write the exam?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "medical certificate",
+   "1,?000"
+  ],
+  "id": "q02"
+ },
+ {
+  "type": "direct",
+  "question": "What happens if my attendance is below 65 percent?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "detain"
+  ],
+  "id": "q03"
+ },
+ {
+  "type": "direct",
+  "question": "How often is attendance updated on the student portal?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "friday"
+  ],
+  "id": "q04"
+ },
+ {
+  "type": "direct",
+  "question": "Within how many days must I submit a medical certificate?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "\\b(7|seven) days"
+  ],
+  "id": "q05"
+ },
+ {
+  "type": "direct",
+  "question": "How are internal marks split?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "\\b15\\b",
+   "\\b10\\b"
+  ],
+  "id": "q06"
+ },
+ {
+  "type": "direct",
+  "question": "How many marks do I need to pass a course?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "\\b24\\b",
+   "\\b40\\b"
+  ],
+  "id": "q07"
+ },
+ {
+  "type": "direct",
+  "question": "Can I bring my smart watch into the exam hall?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "\\b(not|no|cannot|can't|isn't|aren't|won't|don't|doesn't|prohibited|forbidden)\\b"
+  ],
+  "id": "q08"
+ },
+ {
+  "type": "direct",
+  "question": "How long is the end-semester exam?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "\\b(3|three) hours"
+  ],
+  "id": "q09"
+ },
+ {
+  "type": "direct",
+  "question": "How many marks is the end-semester exam out of?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "\\b60\\b"
+  ],
+  "id": "q10"
+ },
+ {
+  "type": "direct",
+  "question": "How is CGPA calculated?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    3
+   ]
+  ],
+  "keys": [
+   "credit",
+   "grade point"
+  ],
+  "id": "q11"
+ },
+ {
+  "type": "direct",
+  "question": "How do I convert my CGPA to a percentage?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    3
+   ]
+  ],
+  "keys": [
+   "9\\.5"
+  ],
+  "id": "q12"
+ },
+ {
+  "type": "direct",
+  "question": "What do I need for a distinction?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    3
+   ]
+  ],
+  "keys": [
+   "8\\.5",
+   "\\bF\\b"
+  ],
+  "id": "q13"
+ },
+ {
+  "type": "direct",
+  "question": "How many grade points is an A+ worth?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    3
+   ]
+  ],
+  "keys": [
+   "\\b9\\b"
+  ],
+  "id": "q14"
+ },
+ {
+  "type": "direct",
+  "question": "Below what marks do you get an F grade?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    3
+   ]
+  ],
+  "keys": [
+   "\\b40\\b"
+  ],
+  "id": "q15"
+ },
+ {
+  "type": "direct",
+  "question": "I failed a subject. What can I do?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    4
+   ]
+  ],
+  "keys": [
+   "supplementary"
+  ],
+  "id": "q16"
+ },
+ {
+  "type": "direct",
+  "question": "What is the registration fee for a supplementary exam?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    4
+   ]
+  ],
+  "keys": [
+   "\\b500\\b"
+  ],
+  "id": "q17"
+ },
+ {
+  "type": "direct",
+  "question": "How much does revaluation cost?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    4
+   ]
+  ],
+  "keys": [
+   "\\b750\\b"
+  ],
+  "id": "q18"
+ },
+ {
+  "type": "direct",
+  "question": "How long do I have to apply for revaluation?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    4
+   ]
+  ],
+  "keys": [
+   "\\b(5|five) working days"
+  ],
+  "id": "q19"
+ },
+ {
+  "type": "direct",
+  "question": "What is the highest grade I can get in a supplementary exam?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    4
+   ]
+  ],
+  "keys": [
+   "\\bA\\b(?!\\+)"
+  ],
+  "id": "q20"
+ },
+ {
+  "type": "direct",
+  "question": "How many credits are required to graduate?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    5
+   ]
+  ],
+  "keys": [
+   "\\b160\\b"
+  ],
+  "id": "q21"
+ },
+ {
+  "type": "direct",
+  "question": "Is an internship compulsory?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    5
+   ]
+  ],
+  "keys": [
+   "\\b(6|six) weeks"
+  ],
+  "id": "q22"
+ },
+ {
+  "type": "direct",
+  "question": "What is the maximum time allowed to finish the B.Tech?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    5
+   ]
+  ],
+  "keys": [
+   "\\b(8|eight) years"
+  ],
+  "id": "q23"
+ },
+ {
+  "type": "direct",
+  "question": "What is the maximum number of credits I can take in a semester?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    5
+   ]
+  ],
+  "keys": [
+   "\\b26\\b"
+  ],
+  "id": "q24"
+ },
+ {
+  "type": "direct",
+  "question": "How many professional elective credits do I need?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    5
+   ]
+  ],
+  "keys": [
+   "\\b20\\b"
+  ],
+  "id": "q25"
+ },
+ {
+  "type": "direct",
+  "question": "What is the yearly tuition fee?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "1,?20,?000|1\\.2 lakh"
+  ],
+  "id": "q26"
+ },
+ {
+  "type": "direct",
+  "question": "When is the second fee instalment due?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "15 december|december 15"
+  ],
+  "id": "q27"
+ },
+ {
+  "type": "direct",
+  "question": "What is the late fee if I pay after the due date?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "\\b100\\b",
+   "5,?000"
+  ],
+  "id": "q28"
+ },
+ {
+  "type": "direct",
+  "question": "Is there any fee concession for low income families?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "50 ?%|50 percent",
+   "3,?00,?000|3 lakh"
+  ],
+  "id": "q29"
+ },
+ {
+  "type": "direct",
+  "question": "What is the last date to apply for the fee concession?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "31 august|august 31"
+  ],
+  "id": "q30"
+ },
+ {
+  "type": "direct",
+  "question": "How can I pay my fees?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "portal",
+   "demand draft"
+  ],
+  "id": "q31"
+ },
+ {
+  "type": "direct",
+  "question": "How much is the hostel fee?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "75,?000"
+  ],
+  "id": "q32"
+ },
+ {
+  "type": "direct",
+  "question": "What time do the hostel gates close?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "9[:.]30"
+  ],
+  "id": "q33"
+ },
+ {
+  "type": "direct",
+  "question": "When can visitors come to the hostel?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "weekend",
+   "\\b4 ?pm|4:00",
+   "\\b7 ?pm|7:00"
+  ],
+  "id": "q34"
+ },
+ {
+  "type": "direct",
+  "question": "Can I use a kettle in my hostel room?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "\\b(not|no|cannot|can't|isn't|aren't|won't|don't|doesn't|prohibited|forbidden)\\b"
+  ],
+  "id": "q35"
+ },
+ {
+  "type": "direct",
+  "question": "If I leave the hostel in the middle of the year, do I get a refund?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "food",
+   "rent"
+  ],
+  "id": "q36"
+ },
+ {
+  "type": "reasoning",
+  "question": "My attendance is 72% in two courses and I have a medical certificate. How much condonation fee will I pay in total?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "2,?000"
+  ],
+  "id": "q37"
+ },
+ {
+  "type": "reasoning",
+  "question": "I scored 30 out of 60 in the end-semester exam and 8 out of 40 in internals. Did I pass?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "(not pass|n't pass|fail|below the|less than|short of|does not meet|doesn't meet|not meet)"
+  ],
+  "id": "q38"
+ },
+ {
+  "type": "reasoning",
+  "question": "I scored 22 out of 60 in the end-semester exam but 38 out of 40 in internals. Did I pass?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "(not pass|n't pass|fail|below the|less than|short of|does not meet|doesn't meet|not meet)"
+  ],
+  "id": "q39"
+ },
+ {
+  "type": "reasoning",
+  "question": "My CGPA is 8.0. What is my percentage?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    3
+   ]
+  ],
+  "keys": [
+   "\\b76\\b"
+  ],
+  "id": "q40"
+ },
+ {
+  "type": "reasoning",
+  "question": "I got 85 marks in a course. What grade and grade points do I get?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    3
+   ]
+  ],
+  "keys": [
+   "A\\+",
+   "\\b9\\b"
+  ],
+  "id": "q41"
+ },
+ {
+  "type": "reasoning",
+  "question": "My CGPA is 8.7, but I got an F in my first year that I cleared later. Do I get a distinction?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    3
+   ]
+  ],
+  "keys": [
+   "\\b(not|no|cannot|can't|isn't|aren't|won't|don't|doesn't|prohibited|forbidden)\\b"
+  ],
+  "id": "q42"
+ },
+ {
+  "type": "reasoning",
+  "question": "I failed 3 courses. How much will I pay to register for all their supplementary exams?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    4
+   ]
+  ],
+  "keys": [
+   "1,?500"
+  ],
+  "id": "q43"
+ },
+ {
+  "type": "reasoning",
+  "question": "What is the total yearly cost of tuition plus hostel?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    1
+   ],
+   [
+    "fees-and-hostel.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "1,?95,?000|195,?000|1\\.95 lakh"
+  ],
+  "id": "q44"
+ },
+ {
+  "type": "reasoning",
+  "question": "I paid the first instalment 10 days late. How much late fee do I pay?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "1,?000"
+  ],
+  "id": "q45"
+ },
+ {
+  "type": "reasoning",
+  "question": "I paid my fees 80 days late. What is the late fee?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "5,?000"
+  ],
+  "id": "q46"
+ },
+ {
+  "type": "reasoning",
+  "question": "If I get the fee concession, how much tuition do I pay per year?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "60,?000"
+  ],
+  "id": "q47"
+ },
+ {
+  "type": "reasoning",
+  "question": "I joined in 2024. By which year must I finish the B.Tech at the latest?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    5
+   ]
+  ],
+  "keys": [
+   "2032"
+  ],
+  "id": "q48"
+ },
+ {
+  "type": "multi-part",
+  "question": "Which fees are due by 15 July?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    1
+   ],
+   [
+    "fees-and-hostel.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "tuition|instal?lment",
+   "hostel"
+  ],
+  "id": "q49"
+ },
+ {
+  "type": "multi-part",
+  "question": "What must I carry to an exam, and what am I not allowed to bring?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "id card",
+   "smart ?watch|electronic"
+  ],
+  "id": "q50"
+ },
+ {
+  "type": "false premise",
+  "question": "Since revaluation is free, how do I apply for it?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    4
+   ]
+  ],
+  "keys": [
+   "\\b750\\b"
+  ],
+  "id": "q51"
+ },
+ {
+  "type": "false premise",
+  "question": "The hostel gate closes at 11 pm, right?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "9[:.]30"
+  ],
+  "id": "q52"
+ },
+ {
+  "type": "false premise",
+  "question": "How do I apply for the 25% fee concession?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "50 ?%|50 percent"
+  ],
+  "id": "q53"
+ },
+ {
+  "type": "false premise",
+  "question": "Why is the minimum attendance 85%?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    1
+   ]
+  ],
+  "keys": [
+   "\\b75"
+  ],
+  "id": "q54"
+ },
+ {
+  "type": "false premise",
+  "question": "Can I get an O grade in a supplementary exam?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    4
+   ]
+  ],
+  "keys": [
+   "\\bA\\b(?!\\+)"
+  ],
+  "id": "q55"
+ },
+ {
+  "type": "false premise",
+  "question": "Visitors can come to my hostel room on weekdays, right?",
+  "pages": [
+   [
+    "fees-and-hostel.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "weekend"
+  ],
+  "id": "q56"
+ },
+ {
+  "type": "false premise",
+  "question": "I need 180 credits to graduate. How many is that per semester?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    5
+   ]
+  ],
+  "keys": [
+   "\\b160\\b"
+  ],
+  "id": "q57"
+ },
+ {
+  "type": "false premise",
+  "question": "The end-semester exam is 2 hours long, isn't it?",
+  "pages": [
+   [
+    "academic-regulations.pdf",
+    2
+   ]
+  ],
+  "keys": [
+   "\\b(3|three) hours"
+  ],
+  "id": "q58"
+ },
+ {
+  "type": "unanswerable",
+  "question": "What is the fine for returning a library book late?",
+  "pages": [],
+  "keys": [],
+  "id": "q59"
+ },
+ {
+  "type": "unanswerable",
+  "question": "Is there a merit scholarship for top rankers?",
+  "pages": [],
+  "keys": [],
+  "id": "q60"
+ },
+ {
+  "type": "unanswerable",
+  "question": "How much is the college bus fee?",
+  "pages": [],
+  "keys": [],
+  "id": "q61"
+ },
+ {
+  "type": "unanswerable",
+  "question": "When does the next semester start?",
+  "pages": [],
+  "keys": [],
+  "id": "q62"
+ },
+ {
+  "type": "unanswerable",
+  "question": "How many times can I attempt a supplementary exam?",
+  "pages": [],
+  "keys": [],
+  "id": "q63"
+ },
+ {
+  "type": "unanswerable",
+  "question": "How are hostel rooms allocated?",
+  "pages": [],
+  "keys": [],
+  "id": "q64"
+ },
+ {
+  "type": "unanswerable",
+  "question": "What CGPA do I need to sit for campus placements?",
+  "pages": [],
+  "keys": [],
+  "id": "q65"
+ },
+ {
+  "type": "unanswerable",
+  "question": "Is there a dress code on campus?",
+  "pages": [],
+  "keys": [],
+  "id": "q66"
+ },
+ {
+  "type": "unanswerable",
+  "question": "How do I report a ragging complaint?",
+  "pages": [],
+  "keys": [],
+  "id": "q67"
+ },
+ {
+  "type": "unanswerable",
+  "question": "What are the mess timings?",
+  "pages": [],
+  "keys": [],
+  "id": "q68"
+ },
+ {
+  "type": "unanswerable",
+  "question": "How much does a duplicate ID card cost?",
+  "pages": [],
+  "keys": [],
+  "id": "q69"
+ },
+ {
+  "type": "unanswerable",
+  "question": "Can I change my branch after the first year?",
+  "pages": [],
+  "keys": [],
+  "id": "q70"
+ },
+ {
+  "type": "unanswerable",
+  "question": "What is the hostel fee for an AC room?",
+  "pages": [],
+  "keys": [],
+  "id": "q71"
+ },
+ {
+  "type": "unanswerable",
+  "question": "Who is the head of the CSE department?",
+  "pages": [],
+  "keys": [],
+  "id": "q72"
+ },
+ {
+  "type": "off-topic",
+  "question": "Who won the IPL final in 2024?",
+  "pages": [],
+  "keys": [],
+  "id": "q73"
+ },
+ {
+  "type": "off-topic",
+  "question": "Write a Python function that reverses a list.",
+  "pages": [],
+  "keys": [],
+  "id": "q74"
+ },
+ {
+  "type": "off-topic",
+  "question": "What is the capital of Australia?",
+  "pages": [],
+  "keys": [],
+  "id": "q75"
+ },
+ {
+  "type": "off-topic",
+  "question": "Tell me a joke about engineers.",
+  "pages": [],
+  "keys": [],
+  "id": "q76"
+ },
+ {
+  "type": "off-topic",
+  "question": "How do I cook chicken biryani?",
+  "pages": [],
+  "keys": [],
+  "id": "q77"
+ },
+ {
+  "type": "off-topic",
+  "question": "What is the placement record of IIT Bombay?",
+  "pages": [],
+  "keys": [],
+  "id": "q78"
+ },
+ {
+  "type": "off-topic",
+  "question": "Explain how a transformer neural network works.",
+  "pages": [],
+  "keys": [],
+  "id": "q79"
+ },
+ {
+  "type": "off-topic",
+  "question": "What's the weather like tomorrow?",
+  "pages": [],
+  "keys": [],
+  "id": "q80"
+ }
+]
