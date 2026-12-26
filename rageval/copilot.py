@@ -23,8 +23,9 @@ HERE = Path(__file__).resolve().parent
 TESTSET = json.loads((HERE / "copilot_testset.json").read_text())
 REFUSAL = re.compile(r"couldn.?t find|could not find|can only (answer|help)|only answer questions|"
                      r"not (mentioned|specified|covered|stated|provided|available|included) in|"
-                     r"(do(es)?n.?t|do(es)? not) (mention|specify|say|state|provide|contain|cover|include)|"
-                     r"no (information|details|mention)|not able to (answer|find)|unable to (answer|find)", re.I)
+                     r"(do(es)?n.?t|do(es)? not) (mention|specify|say|state|provide|contain|cover|include|see)|"
+                     r"no (explicit |specific )?(information|details|mention)|not able to (answer|find)|"
+                     r"unable to (answer|find)", re.I)
 CITE = re.compile(r"\s*\[\d+\](\[\d+\])*")
 
 
@@ -96,13 +97,14 @@ def score(rows, items, thresholds):
     by_id = {it["id"]: it for it in items}
     for r in rows:
         it = by_id[r["id"]]
-        r["abstained"] = abstained(r["answer"])
-        r["correct"] = (r["abstained"] if it["type"] in ("unanswerable", "off-topic")
-                        else (not r["abstained"]) and correct(it, r["answer"]))
+        has_keys = bool(it["keys"]) and correct(it, r["answer"])
+        # "There is no mention of a 25% concession; it is 50%" corrects a false premise: not a refusal
+        r["abstained"] = abstained(r["answer"]) and not has_keys
+        r["correct"] = r["abstained"] if it["type"] in ("unanswerable", "off-topic") else has_keys
         r["retrieved_gold_page"] = (None if not it["pages"]
                                     else all(p in r["retrieved_pages"] for p in it["pages"]))
     judged = [r for r in rows if not r["abstained"]]
-    for k in os.environ.get("COPILOT_DETECTORS", "lexical,nli,qwen3b,lettuce").split(","):
+    for k in os.environ.get("COPILOT_DETECTORS", "lexical,nli,nli_short,qwen3b,lettuce").split(","):
         det = DETECTORS[k]()
         s = det.score([{"context": r["context"], "query": r["question"], "output": CITE.sub("", r["answer"])}
                        for r in judged])
@@ -142,8 +144,14 @@ def main():
     items = TESTSET[::7] if SMOKE else TESTSET
     meta = json.loads((RES / ("metaeval_smoke.json" if SMOKE else "metaeval.json")).read_text())
     thresholds = {k: v["threshold_from_dev"] for k, v in meta["detectors"].items()}
-    rows = score(answer_all(items), items, thresholds)
     tag = "_smoke" if SMOKE else ""
+    cached = RES / f"copilot_answers{tag}.json"
+    if cached.exists():     # re-score saved answers instead of generating them again
+        rows = [{k: r[k] for k in ("system", "id", "type", "question", "answer", "context", "retrieved_pages")}
+                for r in json.loads(cached.read_text())]
+    else:
+        rows = answer_all(items)
+    rows = score(rows, items, thresholds)
     (RES / f"copilot_answers{tag}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
     out = {"questions": len(items), "detector_names": NAMES, "systems": summarise(rows)}
     (RES / f"copilot{tag}.json").write_text(json.dumps(out, indent=1))

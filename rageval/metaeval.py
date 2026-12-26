@@ -29,11 +29,13 @@ TASKS = ("QA", "Summary", "Data2txt")
 DETECTORS = {
     "lexical": lambda: D.Lexical(),
     "nli": lambda: D.NLI(),
+    "nli_short": lambda: D.NLI(window=96, stride=48, max_windows=150, batch=96),
     "qwen1.5b": lambda: D.LLMJudge("Qwen/Qwen2.5-1.5B-Instruct", name="LLM judge: Qwen2.5 1.5B"),
     "qwen3b": lambda: D.LLMJudge("Qwen/Qwen2.5-3B-Instruct", four_bit=True, name="LLM judge: Qwen2.5 3B (4-bit)"),
     "lettuce": lambda: D.Lettuce(),
 }
-NAMES = {"lexical": "Lexical overlap", "nli": "NLI (DeBERTa-v3 base)", "qwen1.5b": "LLM judge: Qwen2.5 1.5B",
+NAMES = {"lexical": "Lexical overlap", "nli": "NLI, 380-token premises",
+         "nli_short": "NLI, 96-token premises", "qwen1.5b": "LLM judge: Qwen2.5 1.5B",
          "qwen3b": "LLM judge: Qwen2.5 3B (4-bit)", "lettuce": "LettuceDetect (trained on RAGTruth)"}
 
 

@@ -50,3 +50,11 @@ def test_threshold_picks_the_separating_value():
     s = np.r_[np.linspace(0, 0.4, 50), np.linspace(0.6, 1, 50)]
     t = best_threshold(y, s)
     assert 0.4 <= t <= 0.6
+
+
+def test_correcting_a_false_premise_is_not_a_refusal():
+    from rageval.copilot import TESTSET
+    it = next(x for x in TESTSET if "25% fee concession" in x["question"])
+    ans = "You can apply for a 50% fee concession before 31 August. There is no mention of a 25% fee concession."
+    assert abstained(ans) and correct(it, ans)
+    assert abstained("No, there is no explicit mention of a dress code in the provided documents.")

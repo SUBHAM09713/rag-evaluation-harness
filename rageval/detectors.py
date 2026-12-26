@@ -64,6 +64,8 @@ class NLI:
 
     def __init__(self, model_id="MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli", window=380, stride=280,
                  max_windows=10, batch=48):
+        """window/stride in tokens. NLI models are trained on short premises: a sentence copied word
+        for word gets 0.996 entailment on its own but ~0.45 inside a 380-token window."""
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
         self.torch = torch
