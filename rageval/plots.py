@@ -52,17 +52,20 @@ def detector_auc(meta, path):
 def generator_rates(meta, key, path):
     d = meta["detectors"][key]["by_generator"]
     fig, ax = plt.subplots(figsize=(5.4, 4.2))
+    # GPT-4 and GPT-3.5 sit almost on top of each other: label one above, one below
+    offsets = {"gpt-4-0613": (6, -11), "gpt-3.5-turbo-0613": (6, 5)}
     for m, v in d.items():
         ax.scatter(v["human_rate"] * 100, v["detector_rate"] * 100, color=COLORS[1], s=30)
         ax.annotate(m.replace("-0613", "").replace("-chat", "").replace("-instruct", ""),
-                    (v["human_rate"] * 100, v["detector_rate"] * 100), xytext=(5, 3), textcoords="offset points",
-                    fontsize=8)
+                    (v["human_rate"] * 100, v["detector_rate"] * 100), xytext=offsets.get(m, (5, 3)),
+                    textcoords="offset points", fontsize=8)
     hi = max(max(v["human_rate"], v["detector_rate"]) for v in d.values()) * 100 + 8
     ax.plot([0, hi], [0, hi], color="grey", lw=1, ls="--")
     ax.set_xlim(0, hi)
     ax.set_ylim(0, hi)
     ax.set_xlabel("answers with a hallucination, human labels (%)")
     ax.set_ylabel(f"answers flagged by {meta['detectors'][key]['name'].split(' (')[0]} (%)")
+    ax.text(hi * 0.42, hi * 0.36, "flagged = human rate", rotation=45, fontsize=7.5, color="grey", ha="center")
     ax.set_title(f"Spearman rank correlation {meta['detectors'][key]['generator_rank_spearman']:.2f}", fontsize=10)
     clean(ax)
     fig.tight_layout()
