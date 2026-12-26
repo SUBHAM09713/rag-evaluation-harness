@@ -30,10 +30,11 @@ def sentences(text: str) -> list[str]:
     return [p for p in parts if len(p.split()) >= 3] or ([text.strip()] if text.strip() else [])
 
 
-def free(*objs):
+def free(owner, *attrs):
+    """Drop the owner's references to big models, then give the GPU memory back."""
     import torch
-    for o in objs:
-        del o
+    for a in attrs:
+        setattr(owner, a, None)
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
@@ -102,7 +103,7 @@ class NLI:
         return np.array(out)
 
     def close(self):
-        free(self.model)
+        free(self, "model")
 
 
 JUDGE_PROMPT = """You check AI responses for hallucinations.
@@ -160,7 +161,7 @@ class LLMJudge:
         return np.array(out)
 
     def close(self):
-        free(self.model)
+        free(self, "model")
 
 
 class Lettuce:
@@ -182,4 +183,4 @@ class Lettuce:
         return np.array(out)
 
     def close(self):
-        free(self.det)
+        free(self, "det")

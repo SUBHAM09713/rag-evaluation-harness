@@ -88,7 +88,7 @@ def answer_all(items):
                          "retrieved_pages": [[c.source, c.page] for c in passages]})
         print(f"{name}: {len(items)} answers in {time.time() - t0:.0f}s", flush=True)
         if llm is not None:
-            D.free(llm.model)
+            D.free(llm, "model")
     return rows
 
 
