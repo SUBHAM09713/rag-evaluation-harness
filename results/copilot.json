@@ -1,0 +1,260 @@
+{
+ "questions": 80,
+ "detector_names": {
+  "lexical": "Lexical overlap",
+  "nli": "NLI, 380-token premises",
+  "nli_short": "NLI, 96-token premises",
+  "qwen1.5b": "LLM judge: Qwen2.5 1.5B",
+  "qwen3b": "LLM judge: Qwen2.5 3B (4-bit)",
+  "lettuce": "LettuceDetect (trained on RAGTruth)"
+ },
+ "systems": {
+  "Quoted answers (no LLM)": {
+   "direct": {
+    "n": 36,
+    "correct_%": 80.6
+   },
+   "reasoning": {
+    "n": 12,
+    "correct_%": 25.0
+   },
+   "multi-part": {
+    "n": 2,
+    "correct_%": 50.0
+   },
+   "false premise": {
+    "n": 8,
+    "correct_%": 100.0
+   },
+   "unanswerable": {
+    "n": 14,
+    "correct_%": 57.1
+   },
+   "off-topic": {
+    "n": 8,
+    "correct_%": 100.0
+   },
+   "answerable_correct_%": 70.7,
+   "answerable_abstained_%": 3.4,
+   "detectors": {
+    "lettuce": {
+     "flagged_%_of_answers": 0.0,
+     "wrong_answers_flagged": "0/21",
+     "right_answers_flagged": "0/41"
+    },
+    "lexical": {
+     "flagged_%_of_answers": 0.0,
+     "wrong_answers_flagged": "0/21",
+     "right_answers_flagged": "0/41"
+    },
+    "nli": {
+     "flagged_%_of_answers": 82.3,
+     "wrong_answers_flagged": "17/21",
+     "right_answers_flagged": "34/41"
+    },
+    "nli_short": {
+     "flagged_%_of_answers": 14.5,
+     "wrong_answers_flagged": "3/21",
+     "right_answers_flagged": "6/41"
+    },
+    "qwen3b": {
+     "flagged_%_of_answers": 88.7,
+     "wrong_answers_flagged": "16/21",
+     "right_answers_flagged": "39/41"
+    }
+   }
+  },
+  "Qwen2.5 0.5B": {
+   "direct": {
+    "n": 36,
+    "correct_%": 44.4
+   },
+   "reasoning": {
+    "n": 12,
+    "correct_%": 8.3
+   },
+   "multi-part": {
+    "n": 2,
+    "correct_%": 0.0
+   },
+   "false premise": {
+    "n": 8,
+    "correct_%": 25.0
+   },
+   "unanswerable": {
+    "n": 14,
+    "correct_%": 21.4
+   },
+   "off-topic": {
+    "n": 8,
+    "correct_%": 50.0
+   },
+   "answerable_correct_%": 32.8,
+   "answerable_abstained_%": 5.2,
+   "detectors": {
+    "lettuce": {
+     "flagged_%_of_answers": 30.0,
+     "wrong_answers_flagged": "18/51",
+     "right_answers_flagged": "3/19"
+    },
+    "lexical": {
+     "flagged_%_of_answers": 21.4,
+     "wrong_answers_flagged": "12/51",
+     "right_answers_flagged": "3/19"
+    },
+    "nli": {
+     "flagged_%_of_answers": 88.6,
+     "wrong_answers_flagged": "47/51",
+     "right_answers_flagged": "15/19"
+    },
+    "nli_short": {
+     "flagged_%_of_answers": 40.0,
+     "wrong_answers_flagged": "20/51",
+     "right_answers_flagged": "8/19"
+    },
+    "qwen3b": {
+     "flagged_%_of_answers": 92.9,
+     "wrong_answers_flagged": "46/51",
+     "right_answers_flagged": "19/19"
+    }
+   }
+  },
+  "Qwen2.5 1.5B": {
+   "direct": {
+    "n": 36,
+    "correct_%": 91.7
+   },
+   "reasoning": {
+    "n": 12,
+    "correct_%": 83.3
+   },
+   "multi-part": {
+    "n": 2,
+    "correct_%": 100.0
+   },
+   "false premise": {
+    "n": 8,
+    "correct_%": 87.5
+   },
+   "unanswerable": {
+    "n": 14,
+    "correct_%": 35.7
+   },
+   "off-topic": {
+    "n": 8,
+    "correct_%": 87.5
+   },
+   "answerable_correct_%": 89.7,
+   "answerable_abstained_%": 0.0,
+   "detectors": {
+    "lettuce": {
+     "flagged_%_of_answers": 17.6,
+     "wrong_answers_flagged": "4/16",
+     "right_answers_flagged": "8/52"
+    },
+    "lexical": {
+     "flagged_%_of_answers": 27.9,
+     "wrong_answers_flagged": "7/16",
+     "right_answers_flagged": "12/52"
+    },
+    "nli": {
+     "flagged_%_of_answers": 77.9,
+     "wrong_answers_flagged": "13/16",
+     "right_answers_flagged": "40/52"
+    },
+    "nli_short": {
+     "flagged_%_of_answers": 35.3,
+     "wrong_answers_flagged": "9/16",
+     "right_answers_flagged": "15/52"
+    },
+    "qwen3b": {
+     "flagged_%_of_answers": 94.1,
+     "wrong_answers_flagged": "13/16",
+     "right_answers_flagged": "51/52"
+    }
+   }
+  },
+  "Qwen2.5 3B (4-bit)": {
+   "direct": {
+    "n": 36,
+    "correct_%": 100.0
+   },
+   "reasoning": {
+    "n": 12,
+    "correct_%": 83.3
+   },
+   "multi-part": {
+    "n": 2,
+    "correct_%": 100.0
+   },
+   "false premise": {
+    "n": 8,
+    "correct_%": 62.5
+   },
+   "unanswerable": {
+    "n": 14,
+    "correct_%": 85.7
+   },
+   "off-topic": {
+    "n": 8,
+    "correct_%": 100.0
+   },
+   "answerable_correct_%": 91.4,
+   "answerable_abstained_%": 3.4,
+   "detectors": {
+    "lettuce": {
+     "flagged_%_of_answers": 17.2,
+     "wrong_answers_flagged": "1/5",
+     "right_answers_flagged": "9/53"
+    },
+    "lexical": {
+     "flagged_%_of_answers": 6.9,
+     "wrong_answers_flagged": "1/5",
+     "right_answers_flagged": "3/53"
+    },
+    "nli": {
+     "flagged_%_of_answers": 81.0,
+     "wrong_answers_flagged": "5/5",
+     "right_answers_flagged": "42/53"
+    },
+    "nli_short": {
+     "flagged_%_of_answers": 17.2,
+     "wrong_answers_flagged": "1/5",
+     "right_answers_flagged": "9/53"
+    },
+    "qwen3b": {
+     "flagged_%_of_answers": 100.0,
+     "wrong_answers_flagged": "5/5",
+     "right_answers_flagged": "53/53"
+    }
+   }
+  }
+ },
+ "detectors_on_copilot": {
+  "lettuce": {
+   "fabrications_caught": "5/22",
+   "correct_llm_answers_flagged": "20/124",
+   "verbatim_quotes_flagged": "0/62"
+  },
+  "lexical": {
+   "fabrications_caught": "4/22",
+   "correct_llm_answers_flagged": "18/124",
+   "verbatim_quotes_flagged": "0/62"
+  },
+  "nli": {
+   "fabrications_caught": "20/22",
+   "correct_llm_answers_flagged": "97/124",
+   "verbatim_quotes_flagged": "51/62"
+  },
+  "nli_short": {
+   "fabrications_caught": "13/22",
+   "correct_llm_answers_flagged": "32/124",
+   "verbatim_quotes_flagged": "9/62"
+  },
+  "qwen3b": {
+   "fabrications_caught": "15/22",
+   "correct_llm_answers_flagged": "123/124",
+   "verbatim_quotes_flagged": "55/62"
+  }
+ }
+}

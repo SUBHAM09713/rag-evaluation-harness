@@ -140,6 +140,19 @@ def summarise(rows):
     return out
 
 
+def fabrication_check(rows):
+    """The clearest hallucinations: an LLM answered a question the documents do not cover.
+    How many does each detector catch, and how often does it flag a correct answer or a verbatim quote?"""
+    llm = [r for r in rows if not r["system"].startswith("Quoted") and "flagged" in r]
+    fab = [r for r in llm if r["type"] == "unanswerable"]
+    ok = [r for r in llm if r["correct"]]
+    quotes = [r for r in rows if r["system"].startswith("Quoted") and "flagged" in r]
+    keys = sorted({k for r in llm for k in r["flagged"]})
+    return {k: {"fabrications_caught": f"{sum(r['flagged'][k] for r in fab)}/{len(fab)}",
+                "correct_llm_answers_flagged": f"{sum(r['flagged'][k] for r in ok)}/{len(ok)}",
+                "verbatim_quotes_flagged": f"{sum(r['flagged'][k] for r in quotes)}/{len(quotes)}"} for k in keys}
+
+
 def main():
     items = TESTSET[::7] if SMOKE else TESTSET
     meta = json.loads((RES / ("metaeval_smoke.json" if SMOKE else "metaeval.json")).read_text())
@@ -153,7 +166,8 @@ def main():
         rows = answer_all(items)
     rows = score(rows, items, thresholds)
     (RES / f"copilot_answers{tag}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
-    out = {"questions": len(items), "detector_names": NAMES, "systems": summarise(rows)}
+    out = {"questions": len(items), "detector_names": NAMES, "systems": summarise(rows),
+           "detectors_on_copilot": fabrication_check(rows)}
     (RES / f"copilot{tag}.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out["systems"], indent=1))
 
